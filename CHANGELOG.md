@@ -6,6 +6,33 @@ All notable changes to `@lidprex/cli` will be documented here.
 
 ---
 
+## [2.2.0] - 2026-12-15
+
+### Added
+- **Interactive main menu** — running `lidprex` without arguments opens a unified menu for downloading projects, viewing changelogs, checking status, browsing docs, and checking updates.
+- **Live `lidprex changelog [product]`** — fetches live release notes from the Lidprex API (`lidprexbackend.onrender.com/changelog-entries`) with strict per-product filtering, local CLI fallback, and GitHub Releases fallback.
+- **Corporate dotted-line timeline UI** — renders release timelines with clean Markdown parsing, highlights, and interactive actions to open web changelog/release/docs links or switch product filters.
+- **Custom GitHub version & tag lookup** — `lidprex init` lets you enter any GitHub tag/branch or browse live GitHub Releases via API.
+- **Esc navigation & clean menus** — press `Esc` anywhere to go back one step, full-height lists without scrolling, and clean screen transitions in the interactive menu.
+
+### Updated
+- **LidPush** — added **v2.1.0** (Smart Discovery, SHA-256 & Security) and **v2.0.1** with all 4 Windows release assets (`-setup.exe`, `-setup.zip`, `_en-US.msi`, `_en-US.zip`) plus source archives.
+- **RepoPrep** — added **v2.2.1** (Complete Rebuild, `RepoPrep.Setup.2.2.1.exe`) alongside v2.2.0 and v1.1.0.
+- **Idea2Project** — added `v0.1.0-Demo` tagged release alongside `main`.
+- **Service status** — `lidprex status` now also monitors **Lidprex API**, **LidPush**, **Oathkeeper**, and **Lidprex Labs**.
+
+---
+
+## [2.1.4] - 2026-09-22
+
+### Added
+- Added RepoPrep v2.2.1 release (`RepoPrep.Setup.2.2.1.exe`).
+
+### Changed
+- Removed version section from README.
+
+---
+
 ## [2.1.2] - 2026-09-11
 
 ### Fixed
