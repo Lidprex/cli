@@ -1,6 +1,7 @@
 {
   "name": "@lidprex/cli",
-  "version": "2.1.4",  "description": "Lidprex CLI — manage and download Lidprex open source projects",
+  "version": "2.2.0",
+  "description": "Lidprex CLI — manage and download Lidprex open source projects",
   "type": "module",
   "main": "index.js",
   "bin": {
@@ -15,6 +16,14 @@
     "developer-tools"
   ],
   "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lidprex/cli.git"
+  },
+  "homepage": "https://github.com/Lidprex/cli#readme",
+  "bugs": {
+    "url": "https://github.com/Lidprex/cli/issues"
+  },
   "author": {
     "name": "Lidprex",
     "url": "https://lidprex.onrender.com"
