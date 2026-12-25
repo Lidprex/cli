@@ -6,6 +6,15 @@ All notable changes to `@lidprex/cli` will be documented here.
 
 ---
 
+## [2.3.0] - 2026-12-25
+
+### Added
+- Added LidPush v2.2.0 for Windows, macOS and Linux.
+- The download list shows only the files for your computer, with a recommended one first.
+- Files for other systems are under "Other systems".
+
+---
+
 ## [2.2.0] - 2026-12-15
 
 ### Added
