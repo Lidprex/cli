@@ -23,7 +23,7 @@ Verify the install:
 
 ```bash
 lidprex --version
-# → 2.2.0
+# → 2.3.0
 ```
 
 ---
@@ -54,6 +54,8 @@ Interactive downloader. Walks through project → release version (including cus
 lidprex init
 lidprex init lidpush
 ```
+
+For LidPush 2.2.0 the CLI lists only the files for your computer, with the recommended one first. Choose **Other systems** to see the rest.
 
 - **Esc navigation** — press `Esc` in any menu or picker to go back one step.
 - At the folder prompt, type **`back`** to return to the previous step.
@@ -106,7 +108,7 @@ Print the installed version or show all available commands.
 
 | Project | Tech | Status | Release versions |
 |---|---|---|---|
-| **LidPush** | Tauri + Rust + React | ● Live | v2.1.0, v2.0.1, v2.0.0, v1.1.0 (`.exe` / `.msi` / `.zip` / source) |
+| **LidPush** | Tauri + Rust + React | ● Live | v2.2.0 (Windows, macOS, Linux), v2.1.0, v2.0.1, v2.0.0, v1.1.0 |
 | **LidBridge** | TypeScript + Tauri | ● Live | v2.0.0, v1.0.0 (portable `.exe` / setup / `.msi` / source) |
 | **RepoPrep** | Electron + React + Python | ○ Internal | v2.2.1, v2.2.0, v1.1.0 (`.exe` / source) |
 | **Oathkeeper** | C++ + C# + Windows | ◐ Beta | v1.0.0-beta (setup `.exe` / `.msi` / source) |
