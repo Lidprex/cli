@@ -1,17 +1,5 @@
 export const CLI_CHANGELOG = [
   {
-    version: '2.3.0',
-    date: '2026-12-25',
-    title: 'Lidprex CLI v2.3.0 — LidPush v2.2.0 and simpler downloads',
-    changes: [
-      'Added LidPush v2.2.0 for Windows, macOS and Linux',
-      'The download list shows only the files for your computer, with a recommended one first',
-      'Files for other systems are under "Other systems"',
-    ],
-    releaseUrl: 'https://github.com/Lidprex/cli/releases/tag/v2.3.0',
-    docsUrl: 'https://github.com/Lidprex/cli#readme',
-  },
-  {
     version: '2.2.0',
     date: '2026-12-15',
     title: 'Lidprex CLI v2.2.0 — Live Changelogs, Custom Versions & Interactive Menu',
