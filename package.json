@@ -1,6 +1,6 @@
 {
   "name": "@lidprex/cli",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Lidprex CLI — manage and download Lidprex open source projects",
   "type": "module",
   "main": "index.js",
