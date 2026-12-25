@@ -23,6 +23,33 @@ function sourceVariants(repoSlug, ref, isBranch = false) {
   ];
 }
 
+const LIDPUSH_RELEASE = 'https://github.com/Lidprex/Lidpush/releases/download/2.2.0/';
+
+// [os, arch, file name, label]. The first file of each system is the recommended one.
+const LIDPUSH_FILES = [
+  ['win32', 'x64', 'LidPush_2.2.0_x64-setup.exe', 'Windows Setup (.exe)'],
+  ['win32', 'x64', 'LidPush_2.2.0_x64_en-US.msi', 'Windows Installer (.msi)'],
+  ['win32', 'arm64', 'LidPush_2.2.0_arm64-setup.exe', 'Windows ARM Setup (.exe)'],
+  ['win32', 'arm64', 'LidPush_2.2.0_arm64_en-US.msi', 'Windows ARM Installer (.msi)'],
+  ['win32', 'ia32', 'LidPush_2.2.0_x86-setup.exe', 'Windows 32-bit Setup (.exe)'],
+  ['win32', 'ia32', 'LidPush_2.2.0_x86_en-US.msi', 'Windows 32-bit Installer (.msi)'],
+  ['darwin', 'arm64', 'LidPush_2.2.0_aarch64.dmg', 'macOS Apple Silicon (.dmg)'],
+  ['darwin', 'x64', 'LidPush_2.2.0_x64.dmg', 'macOS Intel (.dmg)'],
+  ['linux', 'x64', 'LidPush_2.2.0_amd64.AppImage', 'Linux AppImage'],
+  ['linux', 'x64', 'LidPush_2.2.0_amd64.deb', 'Ubuntu / Debian (.deb)'],
+  ['linux', 'x64', 'LidPush-2.2.0-1.x86_64.rpm', 'Fedora / openSUSE (.rpm)'],
+  ['linux', 'arm64', 'LidPush_2.2.0_aarch64.AppImage', 'Linux ARM AppImage'],
+  ['linux', 'arm64', 'LidPush_2.2.0_arm64.deb', 'Ubuntu / Debian ARM (.deb)'],
+  ['linux', 'arm64', 'LidPush-2.2.0-1.aarch64.rpm', 'Fedora / openSUSE ARM (.rpm)'],
+].map(([os, arch, filename, label]) => ({
+  os,
+  arch,
+  filename,
+  label,
+  type: 'binary',
+  url: LIDPUSH_RELEASE + filename,
+}));
+
 export const PROJECTS = [
   {
     name: `${bold(CYAN, 'LidPush')}       ${chalk.gray('Smart GitHub sync tool')}`,
@@ -36,6 +63,12 @@ export const PROJECTS = [
     tech: 'Tauri + Rust + React',
     status: p(GREEN, '● Live'),
     versions: [
+      {
+        label: 'v2.2.0 — All platforms, faster repository list',
+        value: '2.2.0',
+        summary: 'Windows, macOS and Linux builds, full repository list, reliable account switching',
+        variants: [...LIDPUSH_FILES, ...sourceVariants('Lidprex/Lidpush', '2.2.0')],
+      },
       {
         label: 'v2.1.0 — Smart Discovery, SHA-256 & Security',
         value: '2.1.0',
