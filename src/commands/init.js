@@ -9,7 +9,6 @@ import { resolveCustomVersion, fetchRepoReleases } from '../services/githubApi.j
 import { downloadFile } from '../utils/network.js';
 import { unzip, resolveExtractedDirectory } from '../utils/archive.js';
 import { openBrowser } from '../utils/browser.js';
-import { splitByPlatform, systemName } from '../utils/platform.js';
 import { PURPLE, PINK, FUCHSIA, GREEN, ORANGE, BACK, DIVIDER, p, bold, printBanner } from '../ui/theme.js';
 import { selectWithEsc } from '../ui/prompt.js';
 
@@ -296,12 +295,9 @@ export async function runInit(projectArg, { showBanner = true } = {}) {
 
       const variants = release ? release.variants : (selected.variants || []);
       let goBackToVersion = false;
-      let showAll = false;
 
       while (true) {
         let variant = null;
-        const { mine, others } = splitByPlatform(variants);
-        const shown = showAll ? variants : mine;
         if (variants.length === 1) {
           variant = variants[0];
         } else {
@@ -313,15 +309,12 @@ export async function runInit(projectArg, { showBanner = true } = {}) {
           ];
 
           const variantChoice = await selectWithEsc({
-            message: chalk.white(showAll ? 'All files:' : `Download for ${systemName}:`) + chalk.gray('  (Esc to go back)'),
+            message: chalk.white('Which file do you want to download?') + chalk.gray('  (Esc to go back)'),
             choices: [
-              ...shown.map((v, i) => ({
-                name: chalk.white(v.label) + (i === 0 && v.os && others.length && !showAll ? chalk.green('  recommended') : ''),
+              ...variants.map((v, i) => ({
+                name: chalk.white(`${release ? release.label.split('—')[0].trim() : ''} ${v.label}`.trim()),
                 value: i,
               })),
-              ...(others.length && !showAll
-                ? [{ name: chalk.gray(`Other systems (${others.length} files)`), value: '__all__' }]
-                : []),
               new inquirer.Separator(chalk.gray('  ────────────────────────────────────────────')),
               ...extraLinks,
               { name: chalk.gray('Back'), value: BACK },
@@ -332,10 +325,6 @@ export async function runInit(projectArg, { showBanner = true } = {}) {
           if (variantChoice === BACK) {
             goBackToVersion = true;
             break;
-          }
-          if (variantChoice === '__all__') {
-            showAll = true;
-            continue;
           }
           if (variantChoice === '__repo__') {
             const repoUrl = selected.repo || selected.docs;
@@ -348,7 +337,7 @@ export async function runInit(projectArg, { showBanner = true } = {}) {
             console.log(`  ${p(GREEN, '->')} Opening website: ${p(PINK, selected.website)}\n`);
             continue;
           }
-          variant = shown[variantChoice];
+          variant = variants[variantChoice];
         }
 
         if (variant.type === 'binary') {
